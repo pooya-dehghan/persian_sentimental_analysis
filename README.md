@@ -16,3 +16,62 @@ this model is using snappfood free access sentimental data on hugging face and c
  input : {text : چقدر این غذا بد بود} output : {sentiment : negative}
  input : {text : هوا عالیه خیلی خوبه و تمیز هست} output : {sentiment : positive}
  input : {text : یکی از چرت ترین چیزایی که دیدم} output : {sentiment : negative}
+
+## Project layout
+
+```text
+data/
+  raw/                   Original train.csv, dev.csv, and test.csv
+  processed/             Cleaned or tokenized splits saved for reuse
+persian_sentiment/
+  data.py                Shared reader for the tab-separated CSV files
+  tokenizer.py           Persian text normalization and tokenizer scaffold
+  dataset.py             Normalized reviews and the PyTorch training loader
+  models/
+    textcnn.py           PyTorch TextCNN scaffold
+explore_data.py          Compare splits and inspect comment lengths
+artifacts/               Vocabulary, model checkpoints, and evaluation results
+environment.yml          Conda environment and project dependencies
+```
+
+Git tracks the directory layout. Dataset files and generated artifacts stay local.
+
+## Conda environment
+
+For a fresh setup, run `conda env create -f environment.yml` from the project
+root. If you already have the environment, activate it with
+`conda activate persian_sentiment`. When project dependencies change, edit
+`environment.yml` and apply the update with
+`conda env update -n persian_sentiment -f environment.yml`.
+
+## Run data exploration
+
+Place the three Snappfood split files in `data/raw/`, then run these commands
+from the project root.
+
+```bash
+conda activate persian_sentiment
+python explore_data.py
+```
+
+## Model development
+
+Read normalized comments and label IDs from `data/raw/train.csv` in batches.
+
+```python
+from persian_sentiment.dataset import make_train_loader
+
+train_loader = make_train_loader(batch_size=32)
+comments, label_ids = next(iter(train_loader))
+print(comments[0], label_ids[0].item())
+```
+
+The dataset normalizes each review once and skips rows with missing labels or
+empty or missing text. `normalize_persian` in `persian_sentiment/tokenizer.py`
+uses Persian letters and digits, preserves half-spaces inside words, and trims
+and collapses whitespace. Batches contain text strings and integer label tensors.
+
+Apply the same text normalization to every split and to incoming reviews. Build
+the vocabulary from the training split, use the dev split to select the model,
+and use the test split for final evaluation. Save the vocabulary alongside the
+checkpoint in `artifacts/` so predictions use the same token IDs as training.

@@ -1,1 +1,11 @@
-data
+__pycache__/
+.venv/
+
+/data/**
+!/data/raw/
+!/data/processed/
+!/data/raw/.gitkeep
+!/data/processed/.gitkeep
+
+/artifacts/*
+!/artifacts/.gitkeep
