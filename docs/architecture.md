@@ -8,7 +8,7 @@ modules only when an actual responsibility appears.
 
 - `data/raw/`: immutable source splits, local only.
 - `data/processed/`: optional derived data, local only.
-- `notebooks/01_data_exploration.ipynb`: primary EDA workspace, aggregate tables, charts and findings; imports the shared data reader.
+- `notebooks/eda.ipynb`: primary EDA workspace, aggregate tables, charts and findings; imports the shared data reader.
 - `explore_data.py`: original exploratory script retained for reference and reuse, not a production dependency.
 - `persian_sentiment/data.py`: read raw TSV splits.
 - `persian_sentiment/dataset.py`: dataset construction and batching (currently text and labels).

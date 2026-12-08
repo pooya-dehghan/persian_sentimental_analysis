@@ -12,10 +12,10 @@ Check an item only after completing and reviewing it. Existing code is a startin
 
 ## PSA-01 — Complete EDA (45–60 min)
 
-**Primary entry point:** [`notebooks/01_data_exploration.ipynb`](notebooks/01_data_exploration.ipynb)  
+**Primary entry point:** [`notebooks/eda.ipynb`](notebooks/eda.ipynb)  
 **Existing work to reuse:** `explore_data.py` (retained; no need to reimplement completed checks).
 
-- [ ] Inspect and record sample counts for train, dev, and test.
+- [x] Inspect and record sample counts for train, dev, and test. (Reviewed saved notebook output, PR #2.)
 - [ ] Calculate train class counts and proportions; display a table and bar chart.
 - [ ] Check missing comments, missing labels, and duplicate comments; review the existing cross-split exact-text overlap checks.
 - [ ] Calculate min, max, mean, median, and P95 whitespace word lengths on train; plot a histogram and label the P95 cutoff.
@@ -29,7 +29,10 @@ Record results here or link to a report:
 
 | Metric | Result |
 | --- | --- |
-| Total train samples | TBD |
+| Total train samples | 56,700 |
+| Total dev samples | 6,300 |
+| Total test samples | 7,000 |
+| Total samples | 70,000 |
 | HAPPY count / proportion | TBD |
 | SAD count / proportion | TBD |
 | Missing comments | TBD |

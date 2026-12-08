@@ -53,7 +53,7 @@ root. If you already have the environment, activate it with
 ## Run data exploration
 
 Place the three Snappfood split files in `data/raw/`. EDA now lives in
-[`notebooks/01_data_exploration.ipynb`](notebooks/01_data_exploration.ipynb).
+[`notebooks/eda.ipynb`](notebooks/eda.ipynb).
 Reuse the existing script rather than redoing completed checks.
 
 From the project root, activate the environment and install notebook tools:

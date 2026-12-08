@@ -3,13 +3,13 @@
 Last reviewed: 2026-12-08
 Previous full source review: `086dffd1861843e0b407b3ad3d7ea0d626f62bea`; notebook planning update based on `45066c203a9019ee7024712110666b3ba470253f`.
 
-This tracker separates implementation status from learning status. Existing AI-assisted code is not evidence of independent understanding. Status below is based on static source inspection; raw data, execution results, tests and metrics have not been verified.
+This tracker separates implementation status from learning status. Existing AI-assisted code is not evidence of independent understanding. Status below is based on static source inspection and saved notebook output where explicitly noted; independent raw-data execution and test results have not been verified.
 
 ## Current learning focus
 
 Understand the existing data pipeline before adding more functionality.
 
-**Next exact action (20–30 min):** Open `notebooks/01_data_exploration.ipynb`, select the project kernel, run the setup cell and complete the dataset overview and class distribution sections. Reuse existing `explore_data.py` checks. Record observed results; do not redo verified work. Continue PSA-01 in TASKS.md.
+**Next exact action (20–30 min):** Open `notebooks/eda.ipynb`, run the setup and existing sample-count cell, then complete section 3: train class counts, proportions, a labeled bar chart and a short observation. Record the schema if not already documented. Do not reimplement the completed sample-count check.
 
 Do not advance to TextCNN until the data-to-tensor pipeline is understood.
 
@@ -18,7 +18,7 @@ Do not advance to TextCNN until the data-to-tensor pipeline is understood.
 | ID | Stage | Code status / missing evidence |
 | --- | --- | --- |
 | P00 | Project setup | README, package layout and environment file exist. Align API contract and evaluation criteria before release. |
-| P01 | Data audit | Partial: overlap and word-length checks exist; observed counts, label balance, conflicting labels, source/version/license and deduplication decisions not recorded. |
+| P01 | Data audit | Partial: overlap and word-length checks exist; sample counts recorded from saved notebook output (train 56,700; dev 6,300; test 7,000); label balance, conflicting labels, source/version/license and deduplication decisions remain open. |
 | P02 | Preprocessing | Partial: normalizer, Dataset and train loader exist; tokenizer is a stub, vocabulary, integer encoding, padding and clean split policy are missing; initial normalization regression tests added, runtime results not yet recorded. |
 | P03 | Baselines | Pending: majority class and TF-IDF + logistic regression. |
 | P04 | TextCNN | Scaffold only: missing module initialization, valid embedding arguments, convolutions, pooling and forward. |
@@ -75,3 +75,8 @@ Mark a checkpoint complete only after independently explaining the concept and c
 - Pooya chose Jupyter Notebook as the primary EDA workspace, with structured sections, useful charts and written observations.
 - Added a notebook scaffold reusing the existing split-overlap and word-count code; kept the original script untouched. Remaining exercises are TODOs.
 - No new dataset metrics or runtime results verified. P01 remains partial. Notebook dependencies can be installed using the README instructions.
+
+### 2026-12-08 — sample counts reviewed and merged
+- PR #2 merged TECH-record-sample-count; author's sample-count code and saved stdout preserved in notebooks/eda.ipynb.
+- Saved output: train 56,700 (81%), dev 6,300 (9%), test 7,000 (10%), total 70,000. Independently rerunning the dataset remains pending.
+- Marked only the sample-count subtask complete. Consolidated the previous EDA scaffold into the author's notebook; next: train class distribution.
