@@ -19,7 +19,7 @@ Do not advance to TextCNN until the data-to-tensor pipeline is understood.
 | --- | --- | --- |
 | P00 | Project setup | README, package layout and environment file exist. Align API contract and evaluation criteria before release. |
 | P01 | Data audit | Partial: overlap and word-length checks exist; observed counts, label balance, conflicting labels, source/version/license and deduplication decisions not recorded. |
-| P02 | Preprocessing | Partial: normalizer, Dataset and train loader exist; tokenizer is a stub, vocabulary, integer encoding, padding, clean split policy and tests are missing. |
+| P02 | Preprocessing | Partial: normalizer, Dataset and train loader exist; tokenizer is a stub, vocabulary, integer encoding, padding and clean split policy are missing; initial normalization regression tests added, runtime results not yet recorded. |
 | P03 | Baselines | Pending: majority class and TF-IDF + logistic regression. |
 | P04 | TextCNN | Scaffold only: missing module initialization, valid embedding arguments, convolutions, pooling and forward. |
 | P05 | Training and checkpoint | Pending. |
@@ -47,7 +47,7 @@ Mark a checkpoint complete only after independently explaining the concept and c
 ## Known review findings
 
 - `explore_data.py`: the overlap comment says same label, but the join only uses comment text; word counts are calculated twice. Check overlap after normalization, and decide a leakage-safe policy before training.
-- `tokenizer.py`: normalization exists but tokenizer returns no tokens yet.
+- `preprocessing/normalization.py`: existing normalization moved without behavior changes; `preprocessing/tokenization.py` remains a stub. Legacy imports are retained.
 - `dataset.py`: batches contain text strings and labels, not token-ID tensors; verify label mapping.
 - `models/textcnn.py`: constructor lacks `super().__init__()` and required embedding arguments; no forward implementation.
 - Environment dependency versions and local execution have not been verified.
@@ -65,3 +65,8 @@ Mark a checkpoint complete only after independently explaining the concept and c
 - Concepts explained independently:
 - Unresolved questions:
 - Next exact action:
+
+### 2026-12-08 — structure refactor
+- Extracted existing normalization and unfinished tokenization into a shared preprocessing package; preserved legacy imports.
+- Added synthetic normalization regression tests and an architecture guide.
+- No EDA, model, or training implementation was completed by this refactor. P01 and P02 remain partial; independent learning checkpoints remain unchanged.

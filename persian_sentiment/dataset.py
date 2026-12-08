@@ -2,7 +2,7 @@ import pandas as pd
 from torch.utils.data import DataLoader, Dataset
 
 from .data import read_split
-from .tokenizer import normalize_persian
+from .preprocessing.normalization import normalize_persian
 
 
 class SentimentDataset(Dataset):

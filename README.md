@@ -25,11 +25,16 @@ data/
   processed/             Cleaned or tokenized splits saved for reuse
 persian_sentiment/
   data.py                Shared reader for the tab-separated CSV files
-  tokenizer.py           Persian text normalization and tokenizer scaffold
+  preprocessing/
+    normalization.py     Shared Persian text normalization
+    tokenization.py      Tokenizer scaffold (not implemented yet)
+  tokenizer.py           Compatibility imports
   dataset.py             Normalized reviews and the PyTorch training loader
   models/
     textcnn.py           PyTorch TextCNN scaffold
 explore_data.py          Compare splits and inspect comment lengths
+tests/                   Normalization regression tests
+docs/architecture.md      Architecture and module responsibilities
 artifacts/               Vocabulary, model checkpoints, and evaluation results
 environment.yml          Conda environment and project dependencies
 ```
@@ -67,7 +72,7 @@ print(comments[0], label_ids[0].item())
 ```
 
 The dataset normalizes each review once and skips rows with missing labels or
-empty or missing text. `normalize_persian` in `persian_sentiment/tokenizer.py`
+empty or missing text. `normalize_persian` in `persian_sentiment/preprocessing/normalization.py`
 uses Persian letters and digits, preserves half-spaces inside words, and trims
 and collapses whitespace. Batches contain text strings and integer label tensors.
 
@@ -75,3 +80,11 @@ Apply the same text normalization to every split and to incoming reviews. Build
 the vocabulary from the training split, use the dev split to select the model,
 and use the test split for final evaluation. Save the vocabulary alongside the
 checkpoint in `artifacts/` so predictions use the same token IDs as training.
+
+## Architecture and tests
+
+See [the architecture guide](docs/architecture.md) for responsibility boundaries and the planned training/inference pipelines. The old tokenizer import path remains compatible.
+
+```bash
+python -m unittest discover -s tests -v
+```
