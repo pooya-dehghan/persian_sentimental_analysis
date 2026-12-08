@@ -49,8 +49,7 @@ for split_name, data in {"Train": trainData, "Dev": devData, "Test": testData}.i
         continue
 
     word_counts = comments.str.split().str.len()
-    word_counts = comments.str.split().str.len()
-
+    print(type(word_counts))
     limit = int(word_counts.quantile(0.95, interpolation="higher"))
 
     print(f"At least 95% of comments have {limit} words or fewer.")
