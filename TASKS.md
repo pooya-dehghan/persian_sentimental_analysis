@@ -16,7 +16,8 @@ Check an item only after completing and reviewing it. Existing code is a startin
 **Existing work to reuse:** `explore_data.py` (retained; no need to reimplement completed checks).
 
 - [x] Inspect and record sample counts for train, dev, and test. (Reviewed saved notebook output, PR #2.)
-- [ ] Calculate train class counts and proportions; display a table and bar chart.
+- [x] Calculate train class counts and proportions; display a table and bar chart. (Reviewed saved output, PR #3.)
+  - [ ] Run the label/label_id mapping audit and record its actual result.
 - [ ] Check missing comments, missing labels, and duplicate comments; review the existing cross-split exact-text overlap checks.
 - [ ] Calculate min, max, mean, median, and P95 whitespace word lengths on train; plot a histogram and label the P95 cutoff.
 - [ ] Document actual observations and proposed preprocessing decisions; record dataset source/version/license or explicitly note what remains unverified.
@@ -33,8 +34,8 @@ Record results here or link to a report:
 | Total dev samples | 6,300 |
 | Total test samples | 7,000 |
 | Total samples | 70,000 |
-| HAPPY count / proportion | TBD |
-| SAD count / proportion | TBD |
+| HAPPY count / proportion | 28,350 / 50% |
+| SAD count / proportion | 28,350 / 50% |
 | Missing comments | TBD |
 | Missing labels | TBD |
 | Duplicate comments | TBD |

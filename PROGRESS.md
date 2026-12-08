@@ -9,7 +9,7 @@ This tracker separates implementation status from learning status. Existing AI-a
 
 Understand the existing data pipeline before adding more functionality.
 
-**Next exact action (20–30 min):** Open `notebooks/eda.ipynb`, run the setup and existing sample-count cell, then complete section 3: train class counts, proportions, a labeled bar chart and a short observation. Record the schema if not already documented. Do not reimplement the completed sample-count check.
+**Next exact action (20–30 min):** Reopen the project in VS Code, restart the notebook kernel (previous setup traceback indicated a missing working directory), run the setup and existing cells, then run the new label/label_id audit and record the actual mapping. Continue section 4 (Data Quality). Do not reimplement sample counts or class distribution.
 
 Do not advance to TextCNN until the data-to-tensor pipeline is understood.
 
@@ -18,7 +18,7 @@ Do not advance to TextCNN until the data-to-tensor pipeline is understood.
 | ID | Stage | Code status / missing evidence |
 | --- | --- | --- |
 | P00 | Project setup | README, package layout and environment file exist. Align API contract and evaluation criteria before release. |
-| P01 | Data audit | Partial: overlap and word-length checks exist; sample counts recorded from saved notebook output (train 56,700; dev 6,300; test 7,000); label balance, conflicting labels, source/version/license and deduplication decisions remain open. |
+| P01 | Data audit | Partial: overlap and word-length checks exist; sample counts recorded from saved notebook output (train 56,700; dev 6,300; test 7,000); raw train class balance recorded (SAD 28,350 and HAPPY 28,350, each 50%); label-ID mapping, conflicting labels, source/version/license and deduplication decisions remain open. |
 | P02 | Preprocessing | Partial: normalizer, Dataset and train loader exist; tokenizer is a stub, vocabulary, integer encoding, padding and clean split policy are missing; initial normalization regression tests added, runtime results not yet recorded. |
 | P03 | Baselines | Pending: majority class and TF-IDF + logistic regression. |
 | P04 | TextCNN | Scaffold only: missing module initialization, valid embedding arguments, convolutions, pooling and forward. |
@@ -80,3 +80,8 @@ Mark a checkpoint complete only after independently explaining the concept and c
 - PR #2 merged TECH-record-sample-count; author's sample-count code and saved stdout preserved in notebooks/eda.ipynb.
 - Saved output: train 56,700 (81%), dev 6,300 (9%), test 7,000 (10%), total 70,000. Independently rerunning the dataset remains pending.
 - Marked only the sample-count subtask complete. Consolidated the previous EDA scaffold into the author's notebook; next: train class distribution.
+
+### 2026-12-08 — class distribution reviewed and merged
+- PR #3 merged TECH-class-distribution. Pooya implemented train schema, class-count and percentage table and bar chart. Saved results: 56,700 rows, 3 columns; SAD and HAPPY each 28,350 (50%).
+- Review follow-up removed redundant comment counts/import, avoided shadowing pyplot (`ax`), added explicit `plt.show()`, recorded observations and preserved original table/chart outputs. Setup now reports a missing kernel working directory clearly; the stale error output was cleared, not treated as proof of repair.
+- Added label/ID audit code at Pooya's request; it is unexecuted and the observed mapping remains unknown. No independent dataset execution or clean-kernel verification. P01 remains partial. Next: verify label mapping and move to data quality; no need to redo completed checks.
