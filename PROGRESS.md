@@ -1,7 +1,7 @@
 # Project Progress — Persian Sentiment Analysis
 
-Last reviewed: 2026-12-06
-Reviewed source tree: `086dffd1861843e0b407b3ad3d7ea0d626f62bea`
+Last reviewed: 2026-12-08
+Previous full source review: `086dffd1861843e0b407b3ad3d7ea0d626f62bea`; notebook planning update based on `45066c203a9019ee7024712110666b3ba470253f`.
 
 This tracker separates implementation status from learning status. Existing AI-assisted code is not evidence of independent understanding. Status below is based on static source inspection; raw data, execution results, tests and metrics have not been verified.
 
@@ -9,7 +9,7 @@ This tracker separates implementation status from learning status. Existing AI-a
 
 Understand the existing data pipeline before adding more functionality.
 
-**Next exact action (20–30 min):** Open `persian_sentiment/data.py` and `explore_data.py`. Trace `read_split("train")`, explain the path, TSV separator and index column, and inspect one DataFrame using head, shape, dtypes and label counts. Explain what the merge-based overlap check measures and why duplicate comments across splits matter. Run locally if the dataset is available. Record the observed results and unanswered questions.
+**Next exact action (20–30 min):** Open `notebooks/01_data_exploration.ipynb`, select the project kernel, run the setup cell and complete the dataset overview and class distribution sections. Reuse existing `explore_data.py` checks. Record observed results; do not redo verified work. Continue PSA-01 in TASKS.md.
 
 Do not advance to TextCNN until the data-to-tensor pipeline is understood.
 
@@ -70,3 +70,8 @@ Mark a checkpoint complete only after independently explaining the concept and c
 - Extracted existing normalization and unfinished tokenization into a shared preprocessing package; preserved legacy imports.
 - Added synthetic normalization regression tests and an architecture guide.
 - No EDA, model, or training implementation was completed by this refactor. P01 and P02 remain partial; independent learning checkpoints remain unchanged.
+
+### 2026-12-08 — EDA notebook decision
+- Pooya chose Jupyter Notebook as the primary EDA workspace, with structured sections, useful charts and written observations.
+- Added a notebook scaffold reusing the existing split-overlap and word-count code; kept the original script untouched. Remaining exercises are TODOs.
+- No new dataset metrics or runtime results verified. P01 remains partial. Notebook dependencies can be installed using the README instructions.

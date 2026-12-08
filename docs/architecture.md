@@ -8,7 +8,8 @@ modules only when an actual responsibility appears.
 
 - `data/raw/`: immutable source splits, local only.
 - `data/processed/`: optional derived data, local only.
-- `explore_data.py`: exploratory analysis, not a production dependency.
+- `notebooks/01_data_exploration.ipynb`: primary EDA workspace, aggregate tables, charts and findings; imports the shared data reader.
+- `explore_data.py`: original exploratory script retained for reference and reuse, not a production dependency.
 - `persian_sentiment/data.py`: read raw TSV splits.
 - `persian_sentiment/dataset.py`: dataset construction and batching (currently text and labels).
 - `persian_sentiment/preprocessing/normalization.py`: existing deterministic Persian text normalization.
@@ -29,8 +30,8 @@ saved vocabulary/encoding -> trained model -> prediction -> API.
 
 Fit vocabularies and other learned transforms using train only; choose
 hyperparameters on dev. Reserve test for final evaluation. Check for overlap
-after normalization before training. Avoid importing EDA scripts into runtime
-modules.
+after normalization before training. Avoid importing EDA scripts or notebooks into runtime
+modules. EDA guides preprocessing design; it does not modify raw splits.
 
 ## Add when needed, not now
 

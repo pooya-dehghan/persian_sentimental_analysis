@@ -12,15 +12,18 @@ Check an item only after completing and reviewing it. Existing code is a startin
 
 ## PSA-01 — Complete EDA (45–60 min)
 
-**Entry point:** `explore_data.py`
+**Primary entry point:** [`notebooks/01_data_exploration.ipynb`](notebooks/01_data_exploration.ipynb)  
+**Existing work to reuse:** `explore_data.py` (retained; no need to reimplement completed checks).
 
 - [ ] Inspect and record sample counts for train, dev, and test.
-- [ ] Calculate class counts and proportions.
+- [ ] Calculate train class counts and proportions; display a table and bar chart.
 - [ ] Check missing comments, missing labels, and duplicate comments; review the existing cross-split exact-text overlap checks.
-- [ ] Calculate min, max, mean, median, and P95 whitespace word lengths on train.
+- [ ] Calculate min, max, mean, median, and P95 whitespace word lengths on train; plot a histogram and label the P95 cutoff.
 - [ ] Document actual observations and proposed preprocessing decisions; record dataset source/version/license or explicitly note what remains unverified.
 
-**Definition of Done:** Actual data quality and distribution findings are recorded, with evidence and justified proposed decisions. No need to delete long texts or change raw data during EDA.
+- [ ] Restart the notebook kernel and Run All successfully; clear private review-text outputs before committing.
+
+**Definition of Done:** The notebook runs top-to-bottom, includes useful labeled visualizations and records actual data quality and distribution findings with evidence and justified proposed decisions. No need to delete long texts or change raw data during EDA.
 
 Record results here or link to a report:
 

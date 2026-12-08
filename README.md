@@ -32,7 +32,8 @@ persian_sentiment/
   dataset.py             Normalized reviews and the PyTorch training loader
   models/
     textcnn.py           PyTorch TextCNN scaffold
-explore_data.py          Compare splits and inspect comment lengths
+notebooks/               Primary EDA notebook and findings
+explore_data.py          Existing EDA script (retained for reuse)
 tests/                   Normalization regression tests
 docs/architecture.md      Architecture and module responsibilities
 artifacts/               Vocabulary, model checkpoints, and evaluation results
@@ -51,13 +52,22 @@ root. If you already have the environment, activate it with
 
 ## Run data exploration
 
-Place the three Snappfood split files in `data/raw/`, then run these commands
-from the project root.
+Place the three Snappfood split files in `data/raw/`. EDA now lives in
+[`notebooks/01_data_exploration.ipynb`](notebooks/01_data_exploration.ipynb).
+Reuse the existing script rather than redoing completed checks.
+
+From the project root, activate the environment and install notebook tools:
 
 ```bash
 conda activate persian_sentiment
-python explore_data.py
+python -m pip install jupyterlab ipykernel matplotlib
+jupyter lab
 ```
+
+Open the notebook and select the project Python kernel. Complete the TODOs,
+then restart the kernel and Run All. Keep raw files and review-text outputs
+out of Git. The original `python explore_data.py` command still works as before
+if its dependencies and data are available. See [TASKS.md](TASKS.md) for the active checklist.
 
 ## Model development
 
