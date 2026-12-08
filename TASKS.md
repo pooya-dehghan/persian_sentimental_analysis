@@ -1,0 +1,118 @@
+# Persian Sentiment Analysis — Tasks
+
+## Sprint 01 — Data Pipeline
+
+**Goal:** Convert raw Snappfood reviews into valid, reproducible inputs for the model.  
+**Current task:** PSA-01 — Complete EDA.  
+**Estimated effort:** approximately 5–8 hours, excluding additional learning or debugging.
+
+These IDs are sprint-local subtasks of roadmap P01 (EDA) and P02 (preprocessing), not replacements for the P00–P10 roadmap in [PROGRESS.md](PROGRESS.md). See [architecture](docs/architecture.md) for module responsibilities.
+
+Check an item only after completing and reviewing it. Existing code is a starting point, not proof that the task is done. Estimates are planning guidance, not deadlines.
+
+## PSA-01 — Complete EDA (45–60 min)
+
+**Entry point:** `explore_data.py`
+
+- [ ] Inspect and record sample counts for train, dev, and test.
+- [ ] Calculate class counts and proportions.
+- [ ] Check missing comments, missing labels, and duplicate comments; review the existing cross-split exact-text overlap checks.
+- [ ] Calculate min, max, mean, median, and P95 whitespace word lengths on train.
+- [ ] Document actual observations and proposed preprocessing decisions; record dataset source/version/license or explicitly note what remains unverified.
+
+**Definition of Done:** Actual data quality and distribution findings are recorded, with evidence and justified proposed decisions. No need to delete long texts or change raw data during EDA.
+
+Record results here or link to a report:
+
+| Metric | Result |
+| --- | --- |
+| Total train samples | TBD |
+| HAPPY count / proportion | TBD |
+| SAD count / proportion | TBD |
+| Missing comments | TBD |
+| Missing labels | TBD |
+| Duplicate comments | TBD |
+| Min word length | TBD |
+| Max word length | TBD |
+| Mean word length | TBD |
+| Median word length | TBD |
+| P95 word length | TBD |
+
+## PSA-02 — Data Cleaning (30–45 min)
+
+- [ ] Handle missing and empty comments.
+- [ ] Validate labels and label IDs against the dataset contract.
+- [ ] Decide a duplicate and conflicting-label policy that prevents leakage between splits.
+- [ ] Record the number of excluded records and the reasons.
+
+**Definition of Done:** A valid dataset and a reproducible cleaning procedure. Preserve raw files; document decisions before filtering.
+
+## PSA-03 — Text Normalization (45–60 min)
+
+**Existing code:** `persian_sentiment/preprocessing/normalization.py`  
+**Existing tests:** `tests/test_normalization.py`
+
+- [ ] Read and explain the existing normalizer line by line.
+- [ ] Verify Arabic/Persian character and digit normalization.
+- [ ] Verify whitespace, ZWNJ (half-space), and newline behavior.
+- [ ] Verify preservation of emoji, punctuation, and other sentiment signals.
+- [ ] Check cross-split overlap again after normalization; resolve leakage according to the agreed policy before training.
+- [ ] Run the normalization unit tests and record results.
+
+**Definition of Done:** A tested normalization function whose behavior is understood and reusable during training and inference.
+
+## PSA-04 — Tokenization (30–45 min)
+
+**Entry point:** `persian_sentiment/preprocessing/tokenization.py`
+
+- [ ] Implement a simple tokenizer.
+- [ ] Decide how to handle punctuation.
+- [ ] Preserve negation and relevant sentiment signals.
+- [ ] Write tokenization unit tests.
+
+**Definition of Done:** Normalized text is converted into a deterministic list of tokens with tested behavior.
+
+## PSA-05 — Vocabulary & Encoding (60–90 min)
+
+- [ ] Calculate token frequencies using train only.
+- [ ] Build a deterministic vocabulary.
+- [ ] Define reserved PAD and UNK IDs.
+- [ ] Implement token-to-ID encoding.
+- [ ] Save and reload the vocabulary.
+
+**Definition of Done:** Tokens are reproducibly mapped to integer IDs using the same vocabulary for train, dev, test, and inference.
+
+## PSA-06 — Padding & Truncation (30–45 min)
+
+- [ ] Measure token-length distribution on train after tokenization.
+- [ ] Choose a length-management strategy using observed data.
+- [ ] Implement padding and truncation where needed.
+- [ ] Review potential loss of sentiment signals and minimum sequence length for CNN kernels.
+
+**Definition of Done:** Integer sequences can be batched using a documented length and padding policy. Do not remove long comments merely because they are long.
+
+## PSA-07 — Dataset & DataLoader (60–90 min)
+
+**Existing code:** `persian_sentiment/dataset.py`
+
+- [ ] Complete the SentimentDataset class.
+- [ ] Implement batching and a collate function if needed.
+- [ ] Create loaders for train, dev, and test.
+- [ ] Verify tensor shapes, integer token IDs, and label dtypes.
+- [ ] Write an integration test covering raw text through a numeric batch.
+
+**Definition of Done:** A batch of token IDs and labels suitable for TextCNN, with verified shapes and reproducible transformations.
+
+## Working rules
+
+- Complete the current task before starting the next; reuse existing implementation where appropriate.
+- Pooya implements the learning exercises; use hints and code review before requesting full solutions.
+- Record actual results and remaining blockers in [PROGRESS.md](PROGRESS.md).
+- Fit learned preprocessing parameters on train only; select models/settings with dev; reserve test for final evaluation.
+- Keep raw datasets and generated artifacts out of Git.
+- Run the existing standard-library tests with `python -m unittest discover -s tests -v`.
+
+## Next sprint (not started)
+
+After the data pipeline, implement and evaluate the simple baselines (majority class and TF-IDF + logistic regression), then TextCNN. Embedding belongs to the neural model, not the tokenizer. Baseline models may use a different input pipeline and do not require CNN padding.
+
