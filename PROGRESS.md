@@ -1,6 +1,6 @@
 # Project Progress — Persian Sentiment Analysis
 
-Last reviewed: 2026-12-08
+Last reviewed: 2026-12-11
 Previous full source review: `086dffd1861843e0b407b3ad3d7ea0d626f62bea`; notebook planning update based on `45066c203a9019ee7024712110666b3ba470253f`.
 
 This tracker separates implementation status from learning status. Existing AI-assisted code is not evidence of independent understanding. Status below is based on static source inspection and saved notebook output where explicitly noted; independent raw-data execution and test results have not been verified.
@@ -9,7 +9,7 @@ This tracker separates implementation status from learning status. Existing AI-a
 
 Understand the existing data pipeline before adding more functionality.
 
-**Next exact action (20–30 min):** Reopen the project in VS Code, restart the notebook kernel (previous setup traceback indicated a missing working directory), run the setup and existing cells, then run the new label/label_id audit and record the actual mapping. Continue section 4 (Data Quality). Do not reimplement sample counts or class distribution.
+**Next exact action:** Continue notebook section 4 (Data Quality): inspect missing values and empty/whitespace-only comments, then duplicates and conflicting labels. Verify the train mapping (HAPPY=0, SAD=1) also holds in dev and test; preserve audit outputs and complete a clean-kernel Run All before closing EDA. Do not reimplement completed train counts or mapping checks.
 
 Do not advance to TextCNN until the data-to-tensor pipeline is understood.
 
@@ -18,7 +18,7 @@ Do not advance to TextCNN until the data-to-tensor pipeline is understood.
 | ID | Stage | Code status / missing evidence |
 | --- | --- | --- |
 | P00 | Project setup | README, package layout and environment file exist. Align API contract and evaluation criteria before release. |
-| P01 | Data audit | Partial: overlap and word-length checks exist; sample counts recorded from saved notebook output (train 56,700; dev 6,300; test 7,000); raw train class balance recorded (SAD 28,350 and HAPPY 28,350, each 50%); label-ID mapping, conflicting labels, source/version/license and deduplication decisions remain open. |
+| P01 | Data audit | Partial: overlap and word-length checks exist; sample counts recorded from saved notebook output (train 56,700; dev 6,300; test 7,000); raw train class balance recorded (SAD 28,350 and HAPPY 28,350, each 50%); train label-ID mapping passed in Pooya's reported output (HAPPY=0, SAD=1, no missing labels/IDs); dev/test mapping, conflicting labels, source/version/license and deduplication decisions remain open. |
 | P02 | Preprocessing | Partial: normalizer, Dataset and train loader exist; tokenizer is a stub, vocabulary, integer encoding, padding and clean split policy are missing; initial normalization regression tests added, runtime results not yet recorded. |
 | P03 | Baselines | Pending: majority class and TF-IDF + logistic regression. |
 | P04 | TextCNN | Scaffold only: missing module initialization, valid embedding arguments, convolutions, pooling and forward. |
@@ -85,3 +85,9 @@ Mark a checkpoint complete only after independently explaining the concept and c
 - PR #3 merged TECH-class-distribution. Pooya implemented train schema, class-count and percentage table and bar chart. Saved results: 56,700 rows, 3 columns; SAD and HAPPY each 28,350 (50%).
 - Review follow-up removed redundant comment counts/import, avoided shadowing pyplot (`ax`), added explicit `plt.show()`, recorded observations and preserved original table/chart outputs. Setup now reports a missing kernel working directory clearly; the stale error output was cleared, not treated as proof of repair.
 - Added label/ID audit code at Pooya's request; it is unexecuted and the observed mapping remains unknown. No independent dataset execution or clean-kernel verification. P01 remains partial. Next: verify label mapping and move to data quality; no need to redo completed checks.
+
+### 2026-12-11 — train label mapping audit reviewed
+- Pooya ran the train audit and shared its output: HAPPY=0 and SAD=1, each 28,350 samples; one unique ID per label, one unique label per ID, zero rows with missing label or ID, one-to-one binary mapping=True.
+- Reviewed the reported output; IDs 0 and 1 are suitable class indices for a two-output CrossEntropyLoss classifier. Marked the train mapping subtask complete, not the whole EDA or independent learning checkpoint.
+- Notebook output has not been independently rerun or verified on GitHub in this session; dev/test consistency and clean-kernel verification remain pending.
+- Next: section 4 Data Quality, beginning with missing values and empty comments. Documentation only; no application or notebook code changed.
