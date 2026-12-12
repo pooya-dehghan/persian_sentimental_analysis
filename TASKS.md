@@ -19,7 +19,7 @@ Check an item only after completing and reviewing it. Existing code is a startin
 - [x] Calculate train class counts and proportions; display a table and bar chart. (Reviewed saved output, PR #3.)
   - [x] Run the train label/label_id mapping audit and record its actual result. (Pooya's reported output, reviewed 2026-12-11: HAPPY=0, SAD=1; 28,350 each; zero missing labels or IDs; one-to-one mapping passed.)
   - [ ] Verify the same mapping and valid IDs in dev and test; preserve notebook audit output.
-- [ ] Check missing comments, missing labels, and duplicate comments; review the existing cross-split exact-text overlap checks.
+- [x] Check train missing/empty values, duplicate comments and conflicting labels; review cross-split exact-text overlap. (Saved outputs reviewed, PR #4.)
 - [ ] Calculate min, max, mean, median, and P95 whitespace word lengths on train; plot a histogram and label the P95 cutoff.
 - [ ] Document actual observations and proposed preprocessing decisions; record dataset source/version/license or explicitly note what remains unverified.
 
@@ -37,11 +37,15 @@ Record results here or link to a report:
 | Total samples | 70,000 |
 | HAPPY count / proportion | 28,350 / 50% |
 | SAD count / proportion | 28,350 / 50% |
-| Missing comments | TBD |
+| Missing comments (train) | 0 |
 | Missing labels (train) | 0 (reported audit output) |
 | Missing label IDs (train) | 0 (reported audit output) |
 | Label mapping (train) | HAPPY=0, SAD=1; one-to-one passed |
-| Duplicate comments | TBD |
+| Empty/whitespace comments and labels (train) | 0 each |
+| Duplicate comments (train) | 0 |
+| Exact duplicate rows (train) | 0 implied by unique comments; not separately executed |
+| Conflicting raw-text labels (train) | 0 |
+| Raw-text overlap across splits | 0 for each pair and all three |
 | Min word length | TBD |
 | Max word length | TBD |
 | Mean word length | TBD |
