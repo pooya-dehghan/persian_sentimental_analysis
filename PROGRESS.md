@@ -9,7 +9,7 @@ This tracker separates implementation status from learning status. Existing AI-a
 
 Understand the existing data pipeline before adding more functionality.
 
-**Next exact action:** Complete Section 7 findings and dataset provenance, then restart the kernel and Run All (including the cleaned label audit and its regression checks) before closing EDA.
+**Next exact action:** Restart the notebook kernel and Run All locally on the actual raw dataset, including the cleaned label audit and its regression checks. Verify outputs and commit only safe aggregates; then close P01 and begin PSA-02 Data Cleaning.
 
 Do not advance to TextCNN until the data-to-tensor pipeline is understood.
 
@@ -18,7 +18,7 @@ Do not advance to TextCNN until the data-to-tensor pipeline is understood.
 | ID | Stage | Code status / missing evidence |
 | --- | --- | --- |
 | P00 | Project setup | README, package layout and environment file exist. Align API contract and evaluation criteria before release. |
-| P01 | Data audit | Partial: overlap and word-length checks exist; sample counts recorded from saved notebook output (train 56,700; dev 6,300; test 7,000); raw train class balance recorded (SAD 28,350 and HAPPY 28,350, each 50%); all three split label-ID mappings passed in Pooya's saved output (HAPPY=0, SAD=1, no missing labels/IDs; dev 3,150 and test 3,500 per class); cleaned audit passed 10 synthetic checks; raw train data quality and exact cross-split text overlap reviewed (all zero issues in saved outputs); train whitespace word-length statistics recorded from saved output (min 4, max 361, mean 18.6132, median 14, P95 49); source/version/license, final findings and clean-kernel verification remain open. |
+| P01 | Data audit | Partial: overlap and word-length checks exist; sample counts recorded from saved notebook output (train 56,700; dev 6,300; test 7,000); raw train class balance recorded (SAD 28,350 and HAPPY 28,350, each 50%); all three split label-ID mappings passed in Pooya's saved output (HAPPY=0, SAD=1, no missing labels/IDs; dev 3,150 and test 3,500 per class); cleaned audit passed 10 synthetic checks; raw train data quality and exact cross-split text overlap reviewed (all zero issues in saved outputs); train whitespace word-length statistics recorded from saved output (min 4, max 361, mean 18.6132, median 14, P95 49); final findings and preprocessing decisions documented in notebook Section 7; exact dataset ID/revision/license remain unverified and explicitly recorded; clean-kernel verification remains the EDA completion gate. |
 | P02 | Preprocessing | Partial: normalizer, Dataset and train loader exist; tokenizer is a stub, vocabulary, integer encoding, padding and clean split policy are missing; initial normalization regression tests added, runtime results not yet recorded. |
 | P03 | Baselines | Pending: majority class and TF-IDF + logistic regression. |
 | P04 | TextCNN | Scaffold only: missing module initialization, valid embedding arguments, convolutions, pooling and forward. |
@@ -107,3 +107,8 @@ Mark a checkpoint complete only after independently explaining the concept and c
 - Refactored audit into named validation checks and two compact tables; removed repeated print/display calls from the validator. Kept observed pair counts, including missing pairs, and used non-missing pairs for dictionary conversion. Added 10 synthetic regression cases; all passed in an independent review environment (pandas 2.2.3). ID checks validate values, not strict dtype.
 - Original aggregate audit results preserved in notebook markdown; revised audit outputs cleared pending local execution. Pooya's saved rerun of the revised length table/plot matches earlier statistics. No independent execution of raw data or clean-kernel Run All.
 - P01 remains partial: next finish Section 7 observations and provenance, then run all cells from a clean kernel. Learning checkpoints are not marked independently verified by this review.
+
+### 2026-12-15 — final EDA findings documented
+- Completed notebook Section 7 with evidence, implications, proposed preprocessing decisions and open questions; documented dataset provenance fields and explicitly identified the exact Hugging Face dataset ID, revision and license as unknown.
+- Recorded train-only vocabulary fitting, dev-based model selection, test reservation, post-normalization leakage checks, preservation of long reviews and evaluation metrics. These are proposed decisions, not implemented preprocessing or measured model scores.
+- Documentation is complete; P01 remains pending only its local execution/output verification gate. Raw data and executable notebook cells were not changed or independently run. Next implementation task is PSA-02 Data Cleaning after the clean-kernel Run All.
