@@ -3,13 +3,13 @@
 Last reviewed: 2026-12-15
 Previous full source review: `086dffd1861843e0b407b3ad3d7ea0d626f62bea`; notebook planning update based on `45066c203a9019ee7024712110666b3ba470253f`.
 
-This tracker separates implementation status from learning status. Existing AI-assisted code is not evidence of independent understanding. Status below is based on static source inspection and saved notebook output where explicitly noted; independent raw-data execution and test results have not been verified.
+This tracker separates implementation status from learning status. Existing AI-assisted code is not evidence of independent understanding. Status below is based on static source inspection and saved notebook output where explicitly noted; independent raw-data execution has not been verified; synthetic test results are recorded explicitly where performed.
 
 ## Current learning focus
 
 Understand the existing data pipeline before adding more functionality.
 
-**Next exact action:** Verify dev/test label mapping and IDs against HAPPY=0, SAD=1; complete Section 7 findings and dataset provenance, then restart the kernel and Run All (including the revised labeled length chart) before closing EDA.
+**Next exact action:** Complete Section 7 findings and dataset provenance, then restart the kernel and Run All (including the cleaned label audit and its regression checks) before closing EDA.
 
 Do not advance to TextCNN until the data-to-tensor pipeline is understood.
 
@@ -18,7 +18,7 @@ Do not advance to TextCNN until the data-to-tensor pipeline is understood.
 | ID | Stage | Code status / missing evidence |
 | --- | --- | --- |
 | P00 | Project setup | README, package layout and environment file exist. Align API contract and evaluation criteria before release. |
-| P01 | Data audit | Partial: overlap and word-length checks exist; sample counts recorded from saved notebook output (train 56,700; dev 6,300; test 7,000); raw train class balance recorded (SAD 28,350 and HAPPY 28,350, each 50%); train label-ID mapping passed in Pooya's reported output (HAPPY=0, SAD=1, no missing labels/IDs); raw train data quality and exact cross-split text overlap reviewed (all zero issues in saved outputs); train whitespace word-length statistics recorded from saved output (min 4, max 361, mean 18.6132, median 14, P95 49); dev/test mapping, source/version/license, final findings and clean-kernel verification remain open. |
+| P01 | Data audit | Partial: overlap and word-length checks exist; sample counts recorded from saved notebook output (train 56,700; dev 6,300; test 7,000); raw train class balance recorded (SAD 28,350 and HAPPY 28,350, each 50%); all three split label-ID mappings passed in Pooya's saved output (HAPPY=0, SAD=1, no missing labels/IDs; dev 3,150 and test 3,500 per class); cleaned audit passed 10 synthetic checks; raw train data quality and exact cross-split text overlap reviewed (all zero issues in saved outputs); train whitespace word-length statistics recorded from saved output (min 4, max 361, mean 18.6132, median 14, P95 49); source/version/license, final findings and clean-kernel verification remain open. |
 | P02 | Preprocessing | Partial: normalizer, Dataset and train loader exist; tokenizer is a stub, vocabulary, integer encoding, padding and clean split policy are missing; initial normalization regression tests added, runtime results not yet recorded. |
 | P03 | Baselines | Pending: majority class and TF-IDF + logistic regression. |
 | P04 | TextCNN | Scaffold only: missing module initialization, valid embedding arguments, convolutions, pooling and forward. |
@@ -48,7 +48,7 @@ Mark a checkpoint complete only after independently explaining the concept and c
 
 - `explore_data.py`: the overlap comment says same label, but the join only uses comment text; word counts are calculated twice. Check overlap after normalization, and decide a leakage-safe policy before training.
 - `preprocessing/normalization.py`: existing normalization moved without behavior changes; `preprocessing/tokenization.py` remains a stub. Legacy imports are retained.
-- `dataset.py`: batches contain text strings and labels, not token-ID tensors; verify label mapping.
+- `dataset.py`: batches contain text strings and labels, not token-ID tensors; preserve the verified label contract during preprocessing.
 - `models/textcnn.py`: constructor lacks `super().__init__()` and required embedding arguments; no forward implementation.
 - Environment dependency versions and local execution have not been verified.
 
@@ -101,3 +101,9 @@ Mark a checkpoint complete only after independently explaining the concept and c
 - Reviewed `TECH/text-length-analysis`: author's saved output reports min 4, max 361, mean 18.61320987654321, median 14, P95 49 (higher interpolation). Histogram output was present. Counts use whitespace splitting on train only, not the final tokenizer.
 - Improved named summary table, explicit axes and P95 legend, figure layout, and documented implications. Cleared the modified cell's previous outputs to avoid presenting them as execution of revised code. Original results retained in observations and TASKS.md.
 - P01 remains partial. No independent dataset execution, test run or clean-kernel verification; no training or tokenizer changes. Next: dev/test mapping and final EDA findings, then rerun the notebook.
+
+### 2026-12-15 — cross-split label audit reviewed
+- Pooya implemented reusable mapping validation using dictionary iteration, zip, dict comparison and dynamic PASS/FAIL. Saved outputs show HAPPY=0 and SAD=1 in train/dev/test, zero missing label/ID rows and balanced counts (28,350 / 3,150 / 3,500 per class, respectively).
+- Refactored audit into named validation checks and two compact tables; removed repeated print/display calls from the validator. Kept observed pair counts, including missing pairs, and used non-missing pairs for dictionary conversion. Added 10 synthetic regression cases; all passed in an independent review environment (pandas 2.2.3). ID checks validate values, not strict dtype.
+- Original aggregate audit results preserved in notebook markdown; revised audit outputs cleared pending local execution. Pooya's saved rerun of the revised length table/plot matches earlier statistics. No independent execution of raw data or clean-kernel Run All.
+- P01 remains partial: next finish Section 7 observations and provenance, then run all cells from a clean kernel. Learning checkpoints are not marked independently verified by this review.
