@@ -3,7 +3,7 @@
 ## Sprint 01 — Data Pipeline
 
 **Goal:** Convert raw Snappfood reviews into valid, reproducible inputs for the model.  
-**Current task:** PSA-01 — Complete EDA.  
+**Current task:** PSA-01 — Final local verification (Restart Kernel & Run All). Next implementation: PSA-02 — Data Cleaning.  
 **Estimated effort:** approximately 5–8 hours, excluding additional learning or debugging.
 
 These IDs are sprint-local subtasks of roadmap P01 (EDA) and P02 (preprocessing), not replacements for the P00–P10 roadmap in [PROGRESS.md](PROGRESS.md). See [architecture](docs/architecture.md) for module responsibilities.
@@ -22,9 +22,11 @@ Check an item only after completing and reviewing it. Existing code is a startin
   - [x] Test label audit against synthetic edge cases (10/10 passed in review; regression cell added).
 - [x] Check train missing/empty values, duplicate comments and conflicting labels; review cross-split exact-text overlap. (Saved outputs reviewed, PR #4.)
 - [x] Calculate min, max, mean, median, and P95 whitespace word lengths on train; plot a histogram and mark P95. Author's saved numerical output and revised labeled table/plot reviewed; clean-kernel Run All still pending.
-- [ ] Document actual observations and proposed preprocessing decisions; record dataset source/version/license or explicitly note what remains unverified.
+- [x] Document actual observations and proposed preprocessing decisions; record dataset source/version/license or explicitly note what remains unverified. (Notebook Section 7; exact Hugging Face dataset ID, revision and license remain unknown.)
 
 - [ ] Restart the notebook kernel and Run All successfully; clear private review-text outputs before committing.
+
+**Final findings (2026-12-15):** Section 7 is complete. The raw dataset is unchanged. Before closing PSA-01, rerun the notebook locally with the actual dataset, verify the cleaned label report and regression tests, and commit only safe aggregate outputs. Verify exact source/revision/license before redistribution or release.
 
 **Review note (2026-12-15):** Lengths are whitespace-separated word counts from the author's saved output, not final tokenizer lengths. Revised length chart/table were rerun by Pooya. Cleaned label audit report requires a local rerun; raw dataset execution has not been independently verified.
 
