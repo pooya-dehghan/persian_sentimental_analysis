@@ -20,10 +20,12 @@ Check an item only after completing and reviewing it. Existing code is a startin
   - [x] Run the train label/label_id mapping audit and record its actual result. (Pooya's reported output, reviewed 2026-12-11: HAPPY=0, SAD=1; 28,350 each; zero missing labels or IDs; one-to-one mapping passed.)
   - [ ] Verify the same mapping and valid IDs in dev and test; preserve notebook audit output.
 - [x] Check train missing/empty values, duplicate comments and conflicting labels; review cross-split exact-text overlap. (Saved outputs reviewed, PR #4.)
-- [ ] Calculate min, max, mean, median, and P95 whitespace word lengths on train; plot a histogram and label the P95 cutoff.
+- [x] Calculate min, max, mean, median, and P95 whitespace word lengths on train; plot a histogram and mark P95. Author's saved numerical output reviewed; revised labeled table/legend require rerun before closing EDA.
 - [ ] Document actual observations and proposed preprocessing decisions; record dataset source/version/license or explicitly note what remains unverified.
 
 - [ ] Restart the notebook kernel and Run All successfully; clear private review-text outputs before committing.
+
+**Review note (2026-12-15):** Lengths are whitespace-separated word counts from the author's saved output, not final tokenizer lengths. Revised chart/table outputs were cleared pending rerun; dataset execution has not been independently verified.
 
 **Definition of Done:** The notebook runs top-to-bottom, includes useful labeled visualizations and records actual data quality and distribution findings with evidence and justified proposed decisions. No need to delete long texts or change raw data during EDA.
 
@@ -46,11 +48,11 @@ Record results here or link to a report:
 | Exact duplicate rows (train) | 0 implied by unique comments; not separately executed |
 | Conflicting raw-text labels (train) | 0 |
 | Raw-text overlap across splits | 0 for each pair and all three |
-| Min word length | TBD |
-| Max word length | TBD |
-| Mean word length | TBD |
-| Median word length | TBD |
-| P95 word length | TBD |
+| Min word length | 4 |
+| Max word length | 361 |
+| Mean word length | 18.6132 |
+| Median word length | 14 |
+| P95 word length | 49 (higher interpolation) |
 
 ## PSA-02 — Data Cleaning (30–45 min)
 

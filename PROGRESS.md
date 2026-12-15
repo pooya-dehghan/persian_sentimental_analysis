@@ -1,6 +1,6 @@
 # Project Progress — Persian Sentiment Analysis
 
-Last reviewed: 2026-12-12
+Last reviewed: 2026-12-15
 Previous full source review: `086dffd1861843e0b407b3ad3d7ea0d626f62bea`; notebook planning update based on `45066c203a9019ee7024712110666b3ba470253f`.
 
 This tracker separates implementation status from learning status. Existing AI-assisted code is not evidence of independent understanding. Status below is based on static source inspection and saved notebook output where explicitly noted; independent raw-data execution and test results have not been verified.
@@ -9,7 +9,7 @@ This tracker separates implementation status from learning status. Existing AI-a
 
 Understand the existing data pipeline before adding more functionality.
 
-**Next exact action:** Section 6, Text length distribution (train): use existing `word_counts` to calculate min, max, mean, median and P95, then plot a labeled histogram with P95. Verify dev/test mapping, summarize findings and run the notebook from a clean kernel before closing EDA.
+**Next exact action:** Verify dev/test label mapping and IDs against HAPPY=0, SAD=1; complete Section 7 findings and dataset provenance, then restart the kernel and Run All (including the revised labeled length chart) before closing EDA.
 
 Do not advance to TextCNN until the data-to-tensor pipeline is understood.
 
@@ -18,7 +18,7 @@ Do not advance to TextCNN until the data-to-tensor pipeline is understood.
 | ID | Stage | Code status / missing evidence |
 | --- | --- | --- |
 | P00 | Project setup | README, package layout and environment file exist. Align API contract and evaluation criteria before release. |
-| P01 | Data audit | Partial: overlap and word-length checks exist; sample counts recorded from saved notebook output (train 56,700; dev 6,300; test 7,000); raw train class balance recorded (SAD 28,350 and HAPPY 28,350, each 50%); train label-ID mapping passed in Pooya's reported output (HAPPY=0, SAD=1, no missing labels/IDs); raw train data quality and exact cross-split text overlap reviewed (all zero issues in saved outputs); dev/test mapping, length statistics, source/version/license and final cleaning decisions remain open. |
+| P01 | Data audit | Partial: overlap and word-length checks exist; sample counts recorded from saved notebook output (train 56,700; dev 6,300; test 7,000); raw train class balance recorded (SAD 28,350 and HAPPY 28,350, each 50%); train label-ID mapping passed in Pooya's reported output (HAPPY=0, SAD=1, no missing labels/IDs); raw train data quality and exact cross-split text overlap reviewed (all zero issues in saved outputs); train whitespace word-length statistics recorded from saved output (min 4, max 361, mean 18.6132, median 14, P95 49); dev/test mapping, source/version/license, final findings and clean-kernel verification remain open. |
 | P02 | Preprocessing | Partial: normalizer, Dataset and train loader exist; tokenizer is a stub, vocabulary, integer encoding, padding and clean split policy are missing; initial normalization regression tests added, runtime results not yet recorded. |
 | P03 | Baselines | Pending: majority class and TF-IDF + logistic regression. |
 | P04 | TextCNN | Scaffold only: missing module initialization, valid embedding arguments, convolutions, pooling and forward. |
@@ -96,3 +96,8 @@ Mark a checkpoint complete only after independently explaining the concept and c
 - PR #4 squash-merged `TECH/data_quality` into main (`c153058aab2db4c0e7be652b0235c6677f148a42`). Saved notebook output confirms train missing values, whitespace-only text, exact duplicate comments and conflicting label groups all zero; 56,700 unique comments each have one label. All three pairwise raw-text overlaps and three-way overlap are zero.
 - Removed raw review preview from the final notebook and documented findings; preserved author's aggregate outputs. No raw-data execution or clean-kernel rerun was performed during review; no combined CI statuses reported. Raw preview may still exist in historical source-branch commits. Exact duplicate rows are logically zero given zero duplicate comments, not a separately saved count.
 - Next: text length distribution; dev/test label checks, final findings and clean-kernel verification remain pending. Normalized and near-duplicate leakage remain unverified. EDA is not yet complete.
+
+### 2026-12-15 — text length analysis reviewed
+- Reviewed `TECH/text-length-analysis`: author's saved output reports min 4, max 361, mean 18.61320987654321, median 14, P95 49 (higher interpolation). Histogram output was present. Counts use whitespace splitting on train only, not the final tokenizer.
+- Improved named summary table, explicit axes and P95 legend, figure layout, and documented implications. Cleared the modified cell's previous outputs to avoid presenting them as execution of revised code. Original results retained in observations and TASKS.md.
+- P01 remains partial. No independent dataset execution, test run or clean-kernel verification; no training or tokenizer changes. Next: dev/test mapping and final EDA findings, then rerun the notebook.
