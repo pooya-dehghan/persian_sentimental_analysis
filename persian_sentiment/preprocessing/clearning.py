@@ -2,9 +2,17 @@ import pandas as pd
 
 
 def clean_dataset(df: pd.DataFrame) -> pd.DataFrame:
+    report  = {
+        "initial_rows" : len(df)
+    }
+
     cleaned_df = df.copy()
 
+    report["missing_comments"] = int(cleaned_df["comment"].isna().sum())
+
     cleaned_df = cleaned_df.dropna(subset=["comment"])
+
+    report["empty_comments"] = int(cleaned_df["comment"].str.strip().eq("").sum())
 
     condition = cleaned_df["comment"].str.strip() != ""
 
@@ -21,6 +29,10 @@ def clean_dataset(df: pd.DataFrame) -> pd.DataFrame:
     valid_label = valid_label.fillna(False)
 
     cleaned_df = cleaned_df[valid_label]
+
+    report["duplicate_comments"] = cleaned_df.duplicated(
+        subset=["comment"], keep=False
+    ).sum()
 
     duplicate_mask = cleaned_df.duplicated(
     subset=["comment"], keep=False
