@@ -17,9 +17,10 @@ def clean_dataset(df: pd.DataFrame) -> pd.DataFrame:
 
     expected_ids = cleaned_df["label"].map(expected_mapping)
 
-    valid_label = cleaned_df["label"] == expected_ids
-    valid_label.fillna(False)
+    valid_label = cleaned_df["label_id"] == expected_ids
+    valid_label = valid_label.fillna(False)
 
+    cleaned_df = cleaned_df[valid_label]
 
     return cleaned_df
 
