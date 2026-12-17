@@ -22,13 +22,26 @@ def clean_dataset(df: pd.DataFrame) -> pd.DataFrame:
 
     cleaned_df = cleaned_df[valid_label]
 
-    duplicated_df = cleaned_df.duplicated(subset=["comment"], keep=False)
+    duplicate_mask = cleaned_df.duplicated(
+    subset=["comment"], keep=False
+    )
 
-    duplicates = cleaned_df[duplicated_df]
+    duplicates = cleaned_df[duplicate_mask]
 
     label_count = duplicates.groupby("comment")["label"].nunique()
 
-    label_count = label_count["label_counts"] > 1
+    conflict_mask = label_count > 1
+
+    conflicting_comments = label_count[conflict_mask].index
+
+    conflicting_rows_mask = cleaned_df["comment"].isin(conflicting_comments)
+
+    cleaned_df = cleaned_df[~conflicting_rows_mask]
+
+    cleaned_df = cleaned_df.drop_duplicates(
+        subset=["comment"],
+        keep="first"
+    )
 
     return cleaned_df
 
