@@ -30,9 +30,7 @@ def clean_dataset(df: pd.DataFrame) -> pd.DataFrame:
 
     cleaned_df = cleaned_df[valid_label]
 
-    report["duplicate_comments"] = cleaned_df.duplicated(
-        subset=["comment"], keep=False
-    ).sum()
+   
 
     duplicate_mask = cleaned_df.duplicated(
     subset=["comment"], keep=False
@@ -50,10 +48,14 @@ def clean_dataset(df: pd.DataFrame) -> pd.DataFrame:
 
     cleaned_df = cleaned_df[~conflicting_rows_mask]
 
+    before = len(cleaned_df)
+    
     cleaned_df = cleaned_df.drop_duplicates(
         subset=["comment"],
         keep="first"
     )
+
+    report["duplicate_rows_removed"] = before - len(cleaned_df)
 
     return cleaned_df
 
