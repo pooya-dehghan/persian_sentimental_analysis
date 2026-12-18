@@ -1,5 +1,4 @@
 import pandas as pd
-from IPython.display import display
 
 
 def clean_dataset(df: pd.DataFrame) -> pd.DataFrame:
@@ -58,7 +57,7 @@ def clean_dataset(df: pd.DataFrame) -> pd.DataFrame:
 
     report["duplicate_rows_removed"] = before - len(cleaned_df)
     
-    display(pd.Series(report))
+    print(pd.Series(report))
     
     return cleaned_df
 

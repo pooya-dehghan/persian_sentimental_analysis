@@ -27,3 +27,4 @@ def normalize_persian(text: str) -> str:
     text = re.sub("\u200c+", "\u200c", text)
     text = re.sub(r"(?<!\w)\u200c|\u200c(?!\w)", "", text)
     return " ".join(text.split())
+
