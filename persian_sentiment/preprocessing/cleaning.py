@@ -1,4 +1,5 @@
 import pandas as pd
+from IPython.display import display
 
 
 def clean_dataset(df: pd.DataFrame) -> pd.DataFrame:
@@ -33,7 +34,7 @@ def clean_dataset(df: pd.DataFrame) -> pd.DataFrame:
    
 
     duplicate_mask = cleaned_df.duplicated(
-    subset=["comment"], keep=False
+        subset=["comment"], keep=False
     )
 
     duplicates = cleaned_df[duplicate_mask]
@@ -56,6 +57,8 @@ def clean_dataset(df: pd.DataFrame) -> pd.DataFrame:
     )
 
     report["duplicate_rows_removed"] = before - len(cleaned_df)
-
+    
+    display(pd.Series(report))
+    
     return cleaned_df
 
